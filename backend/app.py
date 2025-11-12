@@ -27,7 +27,7 @@ def get_summary(prompt):
     )
     return response.choices[0].message.content
 
-@app.route('summarize/text',method=['POST'])
+@app.route('/summarize/text',methods=['POST'])
 def summarize_text():
     data=request.get_json()
     text=data['text']
@@ -35,7 +35,7 @@ def summarize_text():
     summary=get_summary(prompt)
     return jsonify({'summary':summary})
 
-@app.route('/summarize/pdf',method=['POST'])
+@app.route('/summarize/pdf',methods=['POST'])
 def summarize_pdf():
     file=request.files['file']
     doc=fitz.open(stream=file.read(),filetype="pdf")
@@ -47,7 +47,7 @@ def summarize_pdf():
     return jsonify({"summaty":summary})
 
 
-@app.route('/summarize/youtube',method=['POST'])
+@app.route('/summarize/youtube',methods=['POST'])
 def summarize_youtube():
     data=request.get_json()
     url = data['url']
